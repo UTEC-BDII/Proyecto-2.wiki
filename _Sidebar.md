@@ -1,5 +1,5 @@
 ## [Introducción](Introducción)
 ## [Construcción del índice invertido](Construcción-del-índice-invertido)
 ## [Manejo de memoria secundaria](Manejo-de-memoria-secundaria)
-## [Ejecución optima de consultas](Ejecución-optima-de-consultas)
+## [Ejecución óptima de consultas](Ejecución-óptima-de-consultas)
 ## [Resultados](Resultados)
