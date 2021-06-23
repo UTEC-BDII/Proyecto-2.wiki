@@ -1,6 +1,6 @@
 # Integrantes:
 <ul>
-<li>Jose Sanchez</li>
+<li>José Sanchez</li>
 <li>Jorge Castillo</li>
 <li>Luis Carbajal</li>
 </ul> 
