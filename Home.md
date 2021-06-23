@@ -1,5 +1,4 @@
-# Proyecto 2 - Recuperación de Documentos de Texto
-## Integrantes:
+# Integrantes:
 <ul>
 <li>Jose Sanchez</li>
 <li>Jorge Castillo</li>
