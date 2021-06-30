@@ -1,1 +1,1 @@
-El objetivo del proyecto es
+El objetivo del proyecto es implementar un índice invertido sobre una colección de tweets con un tema especifico. En este caso, el tema que escogimos es a los jugadores de nuestra selección. Como en el momento en que se hizo este proyecto la copa América 2021 se estaba jugando, iba a ser más fácil para nosotros extraer una gran cantidad de tweets.
