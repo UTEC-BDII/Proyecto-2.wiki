@@ -1,1 +1,1 @@
-a
+Para construir el índice invertido primero se pasa por una etapa de preprocesamiento que consiste en eliminar los stop words y en reducir los términos de la colección a sus raíces. 
