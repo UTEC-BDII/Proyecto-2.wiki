@@ -9,7 +9,7 @@ Los atributos considerados son los siguientes:
 
 Los métodos implementados son los siguientes:
 * **createIndex:** Construye el índice index en base a un diccionario tweets que mapea un id único por tweet a su contenido correspondiente generado por la función readData. Llama a las funciones getNorms y save.
-* **getNorms:** Recibe como parámetro el diccionario de tweets generado en createIndex. Para cada lista en el diccionario, aplica las funciones getTFIDF y getNorm para computar las normas de cada tweet y asignarlas al diccionario de normas norms.
+* **getNorms:** Recibe como parámetro el diccionario de tweets generado en createIndex. Para cada lista en el diccionario, aplica las funciones getTFIDF y computeNorm para computar las normas de cada tweet y asignarlas al diccionario de normas norms.
 * **load:** Lee el archivo de texto filename y en base a este construye el índice index. Notifica de errores al trabajar con el archivo. Llama a la función loadNorms.
 * **loadNorms:** Lee el archivo de texto normsfile y en base a este construye el diccionario de normas norms. Notifica de errores al trabajar con el archivo.
 * **save:** Escribe el índice index en el archivo de texto filename. Notifica de errores al trabajar con el archivo. Llama a la función saveNorms.
@@ -23,8 +23,8 @@ Lo primero que se hace es asignar a la variable tweets el valor retornado por la
 Una vez hecho esto, concatenamos las listas correpondientes a los términos de cada tweet, guardamos el resultado en un set para eliminar los repetidos y lo ordenamos en orden alfabético. Por cada término en el set creado recorremos la lista de términos de todos los tweets y, si el término está en la lista, agregamos el id del tweet a la lista de publicaciones del término con su respectivo peso tf ya suavizado. Luego, calculamos el idf y lo agregamos junto con la lista de publicaciones como un diccionario al índice.
 
 ## Cálculo de las normas
-El cálculo de las normas se hace a través de la función getNorms, la cual aplica las funciones getTFIDF y getNorm sobre cada lista de términos de los tweets. Los resultados son asignados a la entrada correspondiente al id del tweet en el diccionario norms.
+El cálculo de las normas se hace a través de la función getNorms, la cual aplica las funciones getTFIDF y computeNorm sobre cada lista de términos de los tweets. Los resultados son asignados a la entrada correspondiente al id del tweet en el diccionario norms.
 
 La función getTFIDF recibe como parámetros una lista de términos, un diccionario que corresponde al índice y el id de un documento o tweet (en el caso de una consulta, este valor es -1) y retorna la lista de pesos tf-idf correspondiente a la lista de términos. Primero, construye una nueva lista a partir de la que recibe pero removiendo los términos repetidos y manteniendo el orden de la lista original. Por cada término en esta nueva lista, si la lista corresponde a un documento (docID es diferente de -1) se extrae el peso tf previamente calculado al crear el índice. En caso se aplique la función sobre una consulta, se calcula el tf contando las veces que el término se repite en la lista original y se suaviza con un logaritmo para obtener el peso. Luego, se obtiene el idf del término previamente calculado del índice teniendo en cuenta que es el mismo sin importar si se aplica sobre un documento o una consulta (en caso el término no esté en el diccionario, su idf es 0). Finalmente, se multiplican el peso tf y el idf para obtener el peso tf-idf que es agregado a la lista resultante. 
 
-La función getNorm recibe una lista de pesos tf-idf, la transforma en un array de numpy y aplica sobre este la función de la misma librería linalg.norm, la cual computa la norma buscada.
+La función computeNorm recibe una lista de pesos tf-idf, la transforma en un array de numpy y aplica sobre este la función de la misma librería linalg.norm, la cual computa la norma buscada.

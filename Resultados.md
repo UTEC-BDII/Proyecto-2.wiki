@@ -1,9 +1,9 @@
-Los resultados de la función de consultas son los siguiente:
+Para comprobar los resultados obtenidos por el programa se hicieron las pruebas sobre un dominio de 868 tweets obtenidos al realizar la recuperación con el tracker por un periodo de 5 minutos (300 segundos). 
 
-## Resultados
-Los resultados de la función de consultas son mostrados en la terminal. Despues de que el usuario escribe su consulta y la cantidad de respuestas que desea, se imprimiran los tweets que satisfacen el query en orden de su puntaje. Además del contenido de los tweets tambien se imprimira el nombre del usuario, si es un retweet o no, y el id del tweet
+[[imgs/res1.png]]
 
-Ideas:
-- Poner screenshots de el uso de la función retrieval
-- Poner el video
-- 
+Como se puede ver en la foto de arriba la consulta que se hizo en lenguaje natural es "lapadula es anticomunista". De este consulta se eliminará la palabra "es" pues se considera un stopword. Entonces, quedarán las palabras "lapadula" y "anticomunista" como keywords. Después, en los resultados de la consulta se lee el tweet "Gianluca Lapadula es anticomunista." como el primer resultado (mayor score entre los tweets relevantes). Esto esta bien pues este tweet es el unico que tiene las palabras clave "lapadula" y "anticomunista". Este tweet es más informativo que los demas tweets recuperados pues los demás solo tienen la palabra clave "lapadula". Como el primer resultado tiene las dos palabras claves que se buscan, este tendra más informatividad.
+
+[[imgs/res2.png]]
+
+[[imgs/res3.png]]
