@@ -1,3 +1,4 @@
+## Prueba del programa con consultas
 Para comprobar los resultados obtenidos por el programa se hicieron las pruebas sobre un dominio de 868 tweets obtenidos al realizar la recuperación con el tracker por un periodo de 5 minutos (300 segundos). 
 
 [[imgs/res4.png]]
@@ -12,3 +13,5 @@ La segunda consulta que se hizo sobre el dominio de datos fue "anticomunismo". E
 
 La última consulta hecha fue "lapadula es anticomunista". De esta se eliminará la palabra "es" durante el preprocesamiento de la consulta pues se considera un stopword, de modo que quedarán los términos "lapadula" y "anticomunista". Como podemos observar, el primer resultado de los tres que se solicitaron fue aquel con el texto "Gianluca Lapadula es anticomunista. https://t.co/LOybnY5xdW". De acuerdo a las consultas anteriores, mientras que el término "lapadula" está presente en al menos 4 tweets, el término "anticomunista" y aquellos que surgen de su raíz solo están presentes en uno, esto quiere decir que el término "anticomunista" al ser más raro que "lapadula" es también más informativo. Esto, junto con el hecho de que el primer resultado es el único que posee ambos términos, hace que su score sea relativamente alto. Asimismo, como ningún otro tweet contiene algún término que tenga la misma raíz que "anticomunista", los resultados después del primero deberían dictarse por el otro término de la consulta, en este caso "lapadula", cosa que podemos ver se cumple si observamos los resultados obtenidos con la consulta "lapadula" donde el primero y segundo son ahora el segundo y tercero respectivamente.
 
+## Video explicativo
+En el siguiente enlace se puede observar un video en el que se hace la demostración del funcionamiento del programa: 
