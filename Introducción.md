@@ -1,7 +1,6 @@
 El objetivo del proyecto es implementar un índice invertido sobre una colección de tweets con un tema especifico. En este caso, el tema que escogimos es a los jugadores de nuestra selección. Como en el momento en que se hizo este proyecto la copa América 2021 se estaba jugando, se nos hizo fácil para nosotros extraer una gran cantidad de tweets. Los jugadores a los que se les hizo seguimiento son los siguientes:
 
-<img src="https://raw.githubusercontent.com/josemiguel-AAA/UTEC-BDII/Proyecto-2/master/imagenes/tracklist.png" />
-![tracklist](tracklist.png)
+[[imgs/tracklist.png]]
 
 No se hizo el seguimiento a todos los jugadores de la selección pues no todos los jugadores eran mencionados en los tweets. Por esta razón solo se hizo seguimiento a los jugadores más populares y mencionados en redes sociales. Además tambien se siguio el hashtag de la copa América asi como la palabra copa América. Esto se hizo para tener más resultados.
 Los keywords que se queria recuperar se pusieron en un diccionario llamado **tracklist** en el modulo **params.py**.
