@@ -1,1 +1,11 @@
-No
+El manejo de la memoria secundaria se limitó a las funcionalidades descritas para mantener el índice invertido en un archivo de texto y poder cargarlo a partir de otro de ser necesario.
+
+## Guardado del índice
+El guardado del índice en memoria secundaria se hace a través de la función save. Primero abre el archivo filename en modo de escritura (lo crea si no existe). En caso ocurra algún error al abrir el archivo esto se notifica y la función retorna false. De no ser así, entonces por cada término en el índice se va a escribir en el archivo el término seguido por ':' y luego el diccionario correspondiente que contiene el idf y la lista de publicaciones para lo cual se hace uso de la función dumps de la librería json. Al finalizar la función se llama a saveNorms.
+
+La función saveNorms hace un procedimiento similar pero con las normas de los tweets. Primero abre el archivo normsfile en modo de escritura y hace el manejo de errores correspondiente. Luego, por cada entrada en el diccionario de normas, escribe en el archivo el id del tweet seguido por ':' y la norma del tweet correspondiente. De llevarse a cabo exitosamente, retorna true.
+
+## Carga del índice
+La carga del índice desde memoria secundaria se hace con la función load. Primero abre el archivo filename en modo de lectura para ir leyéndolo línea por línea. Se remueve el último carácter que corresponde al salto de línea (\n) y se hace un split para extraer la subcadena que se ubica antes de la primera ocurrencia del carácter ':' ya que va a corresponder a el término de esa línea. En caso el término tenga ':' como parte de este, se va a seguir haciendo split hasta que se llegue al inicio del diccionario. Para leer la parte del diccionario que contiene el idf y la lista de publicaciones usamos la función loads de la librería json. Ya teniendo el término y su diccionario respectivo los agregamos al índice. Al finalizar, se llama a la función loadNorms.
+
+La función loadNorms hace un procedimiento similar pero con las normas de los tweets. Primero abre el archivo normsfile en modo de lectura y hace el manejo de errores correspondiente. Luego, leyendo el archivo línea por línea, a cada una se le remueve el último carácter que corresponde al salto de línea (\n) y se le hace un split por el carácter ':' para separar el id del tweet y su norma. Teniendo estos dos valores, se agregan al diccionario de normas.

@@ -1,1 +1,5 @@
-a
+Los métodos implementados en la etapa de preprocesamiento son los siguientes:
+* **Leer stoplist:** Antes de aplicar cualquier función, se lee el archivo "stoplist.txt" que tiene stopwords y se guarda en una lista. En esta lista se añade un par de stopwords más como signos de puntuación, exclamación, etc.
+* **clean:** Recibe como parámetro una lista de tokens y le quita los stopwords de la stoplist a esta lista. Luego retorna una lista sin stopwords.
+* **stem:** Recibe como parámetro una lista de tokens. A cada token de la lista se le aplica la función stem del objeto stemmer de la clase SnowballStemmer. Esta función reduce los tokens a sus raices. Despues se retorna una lista con los tokens ya reducidos.
+* **getTerms:** Recibe como parámetro un texto. A el texto se le aplica la función word_tokenize, clean y stem para poder hacer un indice con su contenido. Al final se retorna este texto despues de aplicarle todas estas funciones.
